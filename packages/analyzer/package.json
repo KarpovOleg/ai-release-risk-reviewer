@@ -1,0 +1,31 @@
+{
+  "name": "analyzer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "backfill": "tsx src/scripts/backfill.ts",
+    "ingest:latest": "tsx src/scripts/backfill.ts --limit 20 --owner fastapi --repo fastapi",
+    "ai:smoke": "tsx src/scripts/smoke-test-ai-provider.ts",
+    "publish:prepare": "cross-env NODE_OPTIONS=--disable-warning=ExperimentalWarning tsx src/scripts/publish-prepare.ts",
+    "publish:remote": "cross-env NODE_OPTIONS=--disable-warning=ExperimentalWarning tsx src/scripts/publish-remote.ts",
+    "signals": "cross-env NODE_OPTIONS=--disable-warning=ExperimentalWarning tsx src/scripts/compute-signals.ts",
+    "signals:latest": "cross-env NODE_OPTIONS=--disable-warning=ExperimentalWarning tsx src/scripts/compute-signals.ts --limit 20 --owner fastapi --repo fastapi",
+    "repo-memory": "cross-env NODE_OPTIONS=--disable-warning=ExperimentalWarning tsx src/scripts/build-repo-memory.ts",
+    "analyze:agent": "cross-env NODE_OPTIONS=--disable-warning=ExperimentalWarning tsx src/scripts/analyze-agent.ts",
+    "workflow:pr": "cross-env NODE_OPTIONS=--disable-warning=ExperimentalWarning tsx src/scripts/analyze-pr.ts",
+    "workflow:batch": "cross-env NODE_OPTIONS=--disable-warning=ExperimentalWarning tsx src/scripts/analyze-batch.ts",
+    "test": "node --import tsx --test src/**/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@octokit/rest": "22.0.1",
+    "dotenv": "17.3.1",
+    "zod": "4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "25.5.0",
+    "cross-env": "10.1.0",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "build": "next build",
+    "typecheck": "next build --experimental-build-mode compile",
+    "wrangler": "wrangler",
+    "wrangler:version": "wrangler --version",
+    "wrangler:login": "wrangler login",
+    "deploy": "pnpm deploy:cloudflare",
+    "deploy:cloudflare": "opennextjs-cloudflare build && opennextjs-cloudflare deploy --env production",
+    "d1:create:remote": "wrangler d1 create ai-release-risk-reviewer-prod --config wrangler.jsonc",
+    "db:migrate:local": "wrangler d1 migrations apply release-risk-db --config wrangler.jsonc --local",
+    "db:migrate:remote": "wrangler d1 migrations apply ai-release-risk-reviewer-prod --config wrangler.jsonc --remote --env production"
+  },
+  "dependencies": {
+    "@opennextjs/cloudflare": "1.17.1",
+    "next": "16.1.6",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "4.20260313.1",
+    "@types/node": "25.5.0",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3",
+    "wrangler": "4.73.0"
+  }
+}

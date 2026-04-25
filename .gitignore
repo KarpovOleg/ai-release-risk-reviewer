@@ -1,0 +1,12 @@
+node_modules
+.pnpm-store
+.next
+.open-next
+.wrangler
+.env
+.env.local
+.dev.vars
+*.log
+*.tsbuildinfo
+coverage
+.publish

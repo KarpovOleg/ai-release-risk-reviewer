@@ -1,0 +1,72 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "ai-release-risk-reviewer-web",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-03-14",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".open-next/assets"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "ai-release-risk-reviewer-web"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "release-risk-db",
+      "migrations_dir": "./migrations"
+    }
+  ],
+  "vars": {
+    "APP_NAME": "AI Release Risk Reviewer",
+    "APP_ENV": "local-dev",
+    "ANALYSIS_MODE": "local-ollama-local-d1",
+    "TARGET_OWNER": "fastapi",
+    "TARGET_REPO": "fastapi"
+  },
+  "env": {
+    "production": {
+      "services": [
+        {
+          "binding": "WORKER_SELF_REFERENCE",
+          "service": "ai-release-risk-reviewer-web-production"
+        }
+      ],
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "ai-release-risk-reviewer-prod",
+          "database_id": "77595a69-a9b3-4848-a6ed-6af3465763db",
+          "migrations_dir": "./migrations"
+        }
+      ],
+      "routes": [
+        {
+          "pattern": "release-risk.okarpov.com",
+          "custom_domain": true
+        }
+      ],
+      "vars": {
+        "APP_NAME": "AI Release Risk Reviewer",
+        "APP_ENV": "cloudflare-production",
+        "ANALYSIS_MODE": "precomputed-remote-d1",
+        "TARGET_OWNER": "fastapi",
+        "TARGET_REPO": "fastapi"
+      }
+    }
+  },
+  "triggers": {
+    "crons": [
+      "0 */12 * * *"
+    ]
+  },
+  "observability": {
+    "enabled": true
+  }
+}
